@@ -48,8 +48,14 @@ namespace team{
                 return counters;
             }
 
-            void reset_stat(){
+            void reset_stats(){
                 counters.reset();
+            }
+
+            // bytes used: this object plus the whole array
+            std::size_t memory_bytes() const
+            {
+                return sizeof(*this) + sizeof(T) * items.capacity();
             }
         private:
             std::vector<T> items;  
