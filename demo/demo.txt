@@ -1,0 +1,18 @@
+# Demo: a large buy sweeps several ask levels, then a cancel.
+# 1. Build the book. Two sellers share 101.00 (alice arrived first).
+SELL alice 1 100 101.00
+SELL bob 2 50 101.00
+SELL carol 3 200 101.50
+SELL dan 4 150 102.00
+SELL erin 5 300 103.00
+BUY frank 6 100 100.50
+BUY gina 7 200 100.00
+BOOK
+# 2. Hank buys 450 up to 102.00: alice then bob at 101.00, carol at 101.50,
+#    then 100 of dan's 150 at 102.00. Each trade is at the seller's price.
+BUY hank 8 450 102.00
+BOOK
+# 3. Dan cancels the 50 he has left. The 102.00 level disappears.
+CANCEL 4
+BOOK
+HISTORY dan

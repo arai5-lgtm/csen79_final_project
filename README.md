@@ -1,107 +1,82 @@
-# Team project starter kit
+# CSEN 79 final project: order book (Project 1)
 
-This kit sets up the build, testing, timing, and test data, so you can spend the week on
-your design. It contains no data structures and no application code. Choosing and building
-those is the assignment.
+A matching engine for one stock symbol. It reads commands (BUY, SELL, MARKET, CANCEL,
+BOOK, HISTORY, STATS) from standard input and prints results in the format of
+`docs/OUTPUT_FORMAT.md`.
 
-## What's here
+| Structure | Used for | Main (hand-built) | Alt (STL) |
+| --- | --- | --- | --- |
+| AVL tree | price levels, best price first | `include/team/AVLTree.hpp` | `include/team/std_map_tree.h` |
+| Linked list | FIFO queue of orders at one price | not in the repo yet, uses `stl_list.h` for now | `include/team/stl_list.h` |
+| Vector | trade log and each user's history | `include/team/Vector.hpp` | `include/team/StlVector.hpp` |
 
-| Path | What it is |
-| --- | --- |
-| `CMakeLists.txt` | Builds your app, your tests, and the workload generators |
-| `include/kit/counters.h` | `kit::Counters` and the `KIT_COUNT` macros for operation counts |
-| `include/kit/bench.h` | `kit::median_ns` for timing, `kit::read_lines` for loading input, `kit::CsvWriter` for results |
-| `tests/` | doctest runner plus tests for the kit, which show the testing style to use |
-| `tools/` | `gen_orderbook` and `gen_alerts`, the seeded workload generators (W1 to W3) |
-| `samples/` | A demo script and its exact expected output for each project |
-| `docs/OUTPUT_FORMAT.md` | The exact command and output format your app must follow |
-| `src/` | Your application goes here, starting with `src/main.cpp` |
-| `third_party/doctest/` | The doctest single-header test framework (MIT license) |
-
-Put each of your data structures in its own header under `include/`, for example
-`include/team/my_structure.h`, so both the app and the tests can include it.
+The order book itself is `include/team/order_book.h`, the command parser is
+`include/team/commands.h`, and `src/main.cpp` reads the flags.
 
 ## Build
 
-You need a C++17 compiler and CMake 3.16 or later.
+Needs a C++17 compiler and CMake 3.16 or later.
 
 ```sh
-cmake -S . -B build              # optimized Release build, counters on
+cmake -S . -B build
 cmake --build build -j
-./build/tests                    # run unit tests
+./build/tests
 ```
 
-Other builds:
+## Run
 
 ```sh
-CXX=clang++ cmake -S . -B build-asan -DSANITIZE=ON      # AddressSanitizer + UBSan, for the leak check
-cmake -S . -B build-fast -DCOUNTERS=OFF     # counters compiled away, for pure timings
+./build/app < samples/p1_demo.txt
+./build/app < demo/demo.txt
 ```
 
-Hand in the output of `./build-asan/tests` and a run of your app under `build-asan`
-showing no errors.
+Check against the sample (the expected file has `#` notes, so they are stripped first):
 
-## Generate workloads
-
-```
-./build/gen_orderbook --workload W1 --n 100000 --seed 42 > w1_100k.txt
-./build/gen_alerts    --workload W2 --subs 100000 --events 10000 --seed 42 > w2.txt
+```sh
+./build/app < samples/p1_demo.txt | grep -v '^STATS' | diff - <(grep -v -e '^# ' -e '^$' samples/p1_demo.expected.txt | sed 's/ *# .*//')
 ```
 
-The same options and seed always produce the same file on any machine. Record the seeds
-you used in your report. The options and their defaults are listed at the top of each
-generator's source file in `tools/`.
+No output means a match.
 
-## Check correctness
+Flags:
 
-```
-./build/app < samples/p1_demo.txt | grep -v '^STATS' | diff - samples/p1_demo.expected.txt
-```
+- `--quiet` prints nothing except `STATS` lines.
+- `--impl=main` (default) uses the hand-built structures.
+- `--impl=alt` swaps them for the STL versions (std::map, std::list, std::vector).
 
-No output means your app matches. The instructor will run hidden scripts the same way, so
-follow `docs/OUTPUT_FORMAT.md` exactly.
-
-## Count and time
-
-Give each hand-built structure a `kit::Counters` member and bump it where the work happens:
-
-```cpp
-#include "kit/counters.h"
-
-class MyStructure {
-public:
-    const kit::Counters& stats() const { return stats_; }
-    void reset_stats() { stats_.reset(); }
-    // ...
-private:
-    kit::Counters stats_;
-};
-
-// inside a method:
-KIT_COUNT(stats_, comparisons);
-KIT_COUNT_N(stats_, visits, 1);
-KIT_COUNT_EXTRA(stats_, "resizes");   // anything specific to your structure
+```sh
+./build/app --impl=alt < demo/demo.txt
+./build/app --quiet --impl=alt < build/workloads/W2_100000.txt
 ```
 
-Time a whole replay and append one CSV row per measurement:
+## Benchmarks
 
-```cpp
-#include "kit/bench.h"
-
-auto lines = kit::read_lines("w1_100k.txt");      // load BEFORE timing
-kit::Counters total;
-const int runs = 5;
-double ns = kit::median_ns(runs,
-    [&] { /* untimed: build a fresh app in --quiet mode */ },
-    [&] { /* timed: feed every line to the app */ },
-    [&] { /* untimed: add the app's counters into total */ });
-// total holds counters summed over the runs; store one run's worth.
-kit::Counters per_run;
-per_run.comparisons = total.comparisons / runs;
-// ... same for the other fields you use
-kit::CsvWriter csv("results.csv");
-csv.row({"team7", "orderbook", "W1", "main", lines.size(), "replay", runs, ns, per_run});
+```sh
+sh bench/run_benchmarks.sh
 ```
 
-Every row records the build flags, so a debug-build timing is easy to spot. Plot from
-`results.csv` with any tool you like.
+This generates W1, W2 and W3 with `gen_orderbook` at N = 1,000, 10,000, 100,000 and
+1,000,000, all with `--seed 42`:
+
+```sh
+./build/gen_orderbook --workload W1 --n 100000 --seed 42 > build/workloads/W1_100000.txt
+```
+
+`bench` replays each file on both implementations (input loaded and parsed before the
+clock starts, quiet mode, median of 5 runs) and writes:
+
+- `results/results.csv`: M2 and M3 timings and counters
+- `results/m1_ops.csv`: M1 average and max tree comparisons and visits per command type
+- `results/m5_memory.csv`: M5 bytes per stored element, and tree heights
+- `results/plots/m2_scaling.png` and `results/plots/m3_main_vs_alt.png`
+
+## Sanitizer
+
+On the ECC machines g++ cannot link AddressSanitizer (`libasan.so.6.0.0` is missing), so use clang++:
+
+```sh
+CXX=clang++ cmake -S . -B build-asan -DSANITIZE=ON
+cmake --build build-asan -j
+./build-asan/tests > logs/asan_tests.txt 2>&1
+./build-asan/app --quiet < samples/p1_demo.txt > logs/asan_app.txt 2>&1
+```
