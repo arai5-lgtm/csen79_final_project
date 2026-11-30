@@ -329,11 +329,11 @@ public:
         return *this;
     }
 
-    // Returns a reference to the value at `key`, inserting a default-constructed value if absent.
-    Value& get_or_insert(const Key& key) {
+    // Returns a pointer to the value at `key`, inserting a default-constructed value if absent.
+    Value* get_or_insert(const Key& key) {
         Value* result = nullptr;
         root_ = insert_default(root_, key, result);
-        return *result;
+        return result;
     }
 
     // Inserts `default_val` at `key` if absent, or returns a pointer to the existing value.
