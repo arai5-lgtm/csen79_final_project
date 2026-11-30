@@ -2,7 +2,6 @@
 #define LINKED_LIST_H
 #include <iostream>
 #include <cstddef>
-using namespace std;
 template <typename C>
 class node
 {
@@ -26,13 +25,18 @@ public:
     {
         return link;
     }
+    void setLink(node* link){
+        this->link = link;
+    }
+    void setData(C data){
+        this->data = data;
+    }
     C getData()
     {
         return data;
     }
     ~node()
     {
-        data = NULL;
         link = NULL;
     }
 
@@ -51,20 +55,24 @@ public:
     }
     LinkedList(C init_data)
     {
-        head_ptr = new node(init_data);
+        head_ptr = new node<C>(init_data);
         tail_ptr = head_ptr;
+    }
+    ~LinkedList(){
+        head_ptr=NULL;
+        tail_ptr=NULL;
     }
     void addHeadPointer(C init_data)
     {
         if (head_ptr == NULL)
         {
-            node<C> *newNode = new node(init_data, NULL);
+            node<C> *newNode = new node<C>(init_data, NULL);
             head_ptr = newNode;
             tail_ptr = newNode;
         }
         else
         {
-            head_ptr = new node(init_data, head_ptr);
+            head_ptr = new node<C>(init_data, head_ptr);
         }
     }
     node<C> *getHeadPointer()
@@ -73,9 +81,9 @@ public:
     }
     void addTailPointer(C init_data)
     {
-        node<C> *newNode = new node(init_data, NULL);
+        node<C> *newNode = new node<C>(init_data, NULL);
         if (tail_ptr != NULL)
-            tail_ptr->getLink() = newNode;
+            tail_ptr->setLink(newNode);
         tail_ptr = newNode;
         if (head_ptr == NULL)
             head_ptr = tail_ptr;
@@ -91,13 +99,15 @@ public:
                 {
                     head_ptr = head_ptr->getLink();
                     delete currentNode;
+                    if(head_ptr==NULL)
+                        tail_ptr=NULL;
                     break;
                 }
             }
             if (currentNode->getLink() != NULL && currentNode->getLink()->getData() == theData)
             {
                 node<C> *deleteNode = currentNode->getLink();
-                currentNode->getLink() = currentNode->getLink()->getLink();
+                currentNode->setLink(currentNode->getLink()->getLink());
                 delete deleteNode;
                 if (currentNode->getLink() == NULL)
                     tail_ptr = currentNode;
@@ -133,7 +143,7 @@ public:
         node<C> *currentNode = head_ptr;
         while (currentNode != NULL)
         {
-            cout << "Data: " << currentNode->getData() << endl;
+            std::cout << "Data: " << currentNode->getData() << std::endl;
             currentNode = currentNode->getLink();
         }
     }
