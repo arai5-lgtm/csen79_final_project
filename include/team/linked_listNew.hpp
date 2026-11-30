@@ -41,7 +41,7 @@ namespace team{
         void setData(C data){
             this->data = data;
         }
-        C getData()
+        C& getData()
         {
             return data;
         }
@@ -71,6 +71,24 @@ namespace team{
             head_ptr = new node<C>(init_data);
             tail_ptr = head_ptr;
             numOfNodes = 1;
+        }
+        void operator =(LinkedList& list){
+            head_ptr = list.head_ptr;
+            tail_ptr = list.tail_ptr;
+            node<C>* currentNode = list.head_ptr;
+            while(currentNode!=NULL){
+                addTailPointer(currentNode);
+                currentNode = currentNode->getLink();
+            }
+        }
+        LinkedList(LinkedList& list){
+            head_ptr = list.head_ptr;
+            tail_ptr = list.tail_ptr;
+            node<C>* currentNode = list.head_ptr;
+            while(currentNode!=NULL){
+                addTailPointer(currentNode);
+                currentNode = currentNode->getLink();
+            }
         }
         ~LinkedList(){
             node<C>* currentNode = head_ptr;
@@ -103,6 +121,9 @@ namespace team{
             }
         }
         */
+        C& front(){
+            return head_ptr->getData();
+        }
         void addHeadPointer(C init_data)
         {
             if (head_ptr == NULL)
