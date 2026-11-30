@@ -21,7 +21,6 @@ namespace team{
         }
         node()
         {
-            data = NULL;
             this->link = nullptr;
             prevLink = nullptr;
         }
@@ -72,32 +71,32 @@ namespace team{
             tail_ptr = head_ptr;
             numOfNodes = 1;
         }
-        void operator =(LinkedList& list){
-            head_ptr = list.head_ptr;
-            tail_ptr = list.tail_ptr;
-            node<C>* currentNode = list.head_ptr;
-            while(currentNode!=NULL){
-                node<C>* prevNode = currentNode;
-                currentNode = currentNode->getLink();
-                prevNode->setLink(currentNode);
-                if(currentNode!=NULL){
-                    currentNode->setPrevLink(prevNode);
-                }
-            }
-        }
-        LinkedList(LinkedList& list){
-            head_ptr = list.head_ptr;
-            tail_ptr = list.tail_ptr;
-            node<C>* currentNode = list.head_ptr;
-            while(currentNode!=NULL){
-                node<C>* prevNode = currentNode;
-                currentNode = currentNode->getLink();
-                prevNode->setLink(currentNode);
-                if(currentNode!=NULL){
-                    currentNode->setPrevLink(prevNode);
-                }
-            }
-        }
+        void operator =(LinkedList list) = delete;
+            // head_ptr = list.head_ptr;
+            // tail_ptr = list.tail_ptr;
+            // node<C>* currentNode = list.head_ptr;
+            // while(currentNode!=NULL){
+            //     node<C>* prevNode = currentNode;
+            //     currentNode = currentNode->getLink();
+            //     prevNode->setLink(currentNode);
+            //     if(currentNode!=NULL){
+            //         currentNode->setPrevLink(prevNode);
+            //     }
+            // }
+        // LinkedList(LinkedList list){
+        //     head_ptr = list.head_ptr;
+        //     tail_ptr = list.tail_ptr;
+        //     node<C>* currentNode = list.head_ptr;
+        //     while(currentNode!=NULL){
+        //         node<C>* prevNode = currentNode;
+        //         currentNode = currentNode->getLink();
+        //         prevNode->setLink(currentNode);
+        //         if(currentNode!=NULL){
+        //             currentNode->setPrevLink(prevNode);
+        //         }
+        //     }
+        // }
+        LinkedList(LinkedList list) = delete;
         ~LinkedList(){
             node<C>* currentNode = head_ptr;
             while(currentNode!=NULL){
