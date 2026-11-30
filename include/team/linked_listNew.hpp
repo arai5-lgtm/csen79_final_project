@@ -22,7 +22,7 @@ namespace team{
         node()
         {
             data = NULL;
-            this->data = nullptr;
+            this->link = nullptr;
             prevLink = nullptr;
         }
         node *getLink()
@@ -77,8 +77,12 @@ namespace team{
             tail_ptr = list.tail_ptr;
             node<C>* currentNode = list.head_ptr;
             while(currentNode!=NULL){
-                addTailPointer(currentNode);
+                node<C>* prevNode = currentNode;
                 currentNode = currentNode->getLink();
+                prevNode->setLink(currentNode);
+                if(currentNode!=NULL){
+                    currentNode->setPrevLink(prevNode);
+                }
             }
         }
         LinkedList(LinkedList& list){
@@ -86,8 +90,12 @@ namespace team{
             tail_ptr = list.tail_ptr;
             node<C>* currentNode = list.head_ptr;
             while(currentNode!=NULL){
-                addTailPointer(currentNode);
+                node<C>* prevNode = currentNode;
                 currentNode = currentNode->getLink();
+                prevNode->setLink(currentNode);
+                if(currentNode!=NULL){
+                    currentNode->setPrevLink(prevNode);
+                }
             }
         }
         ~LinkedList(){
@@ -137,6 +145,7 @@ namespace team{
                 head_ptr = new node<C>(init_data, head_ptr);
                 head_ptr->getLink()->setPrevLink(head_ptr);
             }
+            ++numOfNodes;
         }
         node<C>*& getHeadPointer()
         {
