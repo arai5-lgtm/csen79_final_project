@@ -71,7 +71,7 @@ namespace team{
             tail_ptr = head_ptr;
             numOfNodes = 1;
         }
-        void operator =(LinkedList list) = delete;
+        LinkedList& operator=(const LinkedList&) = delete;  // copying would share nodes, so it is not allowed
             // head_ptr = list.head_ptr;
             // tail_ptr = list.tail_ptr;
             // node<C>* currentNode = list.head_ptr;
@@ -96,7 +96,27 @@ namespace team{
         //         }
         //     }
         // }
-        LinkedList(LinkedList list) = delete;
+        LinkedList(const LinkedList&) = delete;
+        // Moving takes the other list's nodes and leaves it empty, so nothing is freed twice.
+        LinkedList(LinkedList&& other) noexcept
+            : head_ptr(other.head_ptr), tail_ptr(other.tail_ptr), numOfNodes(other.numOfNodes){
+            other.head_ptr = nullptr;
+            other.tail_ptr = nullptr;
+            other.numOfNodes = 0;
+        }
+        LinkedList& operator=(LinkedList&& other) noexcept {
+            if(this != &other){
+                while(head_ptr != nullptr)
+                    pop_front();
+                head_ptr = other.head_ptr;
+                tail_ptr = other.tail_ptr;
+                numOfNodes = other.numOfNodes;
+                other.head_ptr = nullptr;
+                other.tail_ptr = nullptr;
+                other.numOfNodes = 0;
+            }
+            return *this;
+        }
         ~LinkedList(){
             node<C>* currentNode = head_ptr;
             while(currentNode!=NULL){
@@ -192,10 +212,10 @@ namespace team{
         C& get(node<C>* handle){
             return handle->getData();
         }
-        bool isEmpty(){
+        bool isEmpty() const {
             return (numOfNodes == 0);
         }
-        size_t getNumberOfNodes()
+        size_t getNumberOfNodes() const
         {
             return numOfNodes;
         }

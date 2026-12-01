@@ -1,0 +1,14 @@
+# Cancel the first, middle and last order at one price, then the only order at another.
+SELL a 1 10 7.00
+SELL b 2 20 7.00
+SELL c 3 30 7.00
+SELL d 4 40 7.50
+CANCEL 2
+BOOK
+CANCEL 1
+CANCEL 3
+CANCEL 4
+BOOK
+# Cancelling again, or an id that never existed, is an error.
+CANCEL 3
+CANCEL 99

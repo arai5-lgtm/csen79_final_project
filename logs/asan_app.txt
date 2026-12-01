@@ -1,6 +1,6 @@
 STATS commands=22 resting_orders=0 ask_levels=0 bid_levels=0 trades=6
-STATS ask_tree: comparisons=9 visits=20 allocations=2 moves=0
-STATS bid_tree: comparisons=15 visits=19 allocations=3 moves=1
+STATS ask_tree: comparisons=9 visits=16 allocations=2 moves=0
+STATS bid_tree: comparisons=15 visits=18 allocations=3 moves=1
 STATS order_queues: comparisons=0 visits=1 allocations=7 moves=0
 STATS trade_log: comparisons=0 visits=0 allocations=4 moves=7 resizes=3
 STATS histories: comparisons=0 visits=0 allocations=19 moves=21 resizes=12

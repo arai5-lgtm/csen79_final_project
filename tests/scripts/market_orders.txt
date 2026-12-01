@@ -1,0 +1,9 @@
+# Market orders on an empty book are fully unfilled and never rest.
+MARKET BUY ann 1 10
+MARKET SELL ben 2 10
+# A market buy sweeps the asks, best price first; the unfilled part is discarded.
+SELL cat 3 40 5.00
+SELL dev 4 60 5.25
+MARKET BUY eve 5 150
+BOOK
+HISTORY eve

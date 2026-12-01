@@ -1,0 +1,14 @@
+REST 1 10 9.99
+ERROR duplicate id 1
+ERROR bad command
+ERROR bad command
+ERROR unknown command
+ERROR bad command
+REST 4 10 10.00
+TRADE 5 4 4 10.00
+#1 PLACE 1 BUY 10 9.99
+END
+#7 PLACE 4 SELL 10 10.00
+#8 FILL 4 4 10.00
+END
+END

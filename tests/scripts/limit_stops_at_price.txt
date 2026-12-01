@@ -1,0 +1,10 @@
+# A limit buy only takes asks at or below its price; the rest of it rests as a bid.
+SELL ann 1 50 20.00
+SELL ben 2 50 20.10
+SELL cat 3 50 20.20
+BUY dev 4 200 20.10
+BOOK
+# A limit sell only takes bids at or above its price.
+BUY eve 5 30 19.90
+SELL fay 6 150 20.00
+BOOK

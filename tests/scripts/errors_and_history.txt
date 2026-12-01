@@ -1,0 +1,14 @@
+# Bad input prints an error and the app keeps going.
+BUY ann 1 10 9.99
+BUY ann 1 10 9.99
+SELL ben 2 0 10.00
+SELL ben 3 5 abc
+FOO bar
+BUY ann
+# Prices print with two decimals, and history numbers skip comment lines.
+SELL ben 4 10 10
+BUY cat 5 4 10.5
+
+HISTORY ann
+HISTORY ben 2
+HISTORY nobody

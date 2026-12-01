@@ -111,9 +111,7 @@ void bench_impl(const std::vector<team::Command>& cmds, std::uint64_t n, const s
     asks.traverse_top_n(asks.size(), add_queue);
     bids.traverse_top_n(bids.size(), add_queue);
     mem_row("order_queues", book->resting_count(), queue_bytes, 0);
-    if constexpr (std::is_same_v<Impl, team::MainImpl>) {  // StlVector has no memory_bytes() yet
-        mem_row("trade_log", book->trades().size(), book->trades().memory_bytes(), 0);
-    }
+    mem_row("trade_log", book->trades().size(), book->trades().memory_bytes(), 0);
 
     std::cout << workload << " n=" << n << " impl=" << impl << ": " << ns / 1e6 << " ms, "
               << ns / n << " ns/op\n";

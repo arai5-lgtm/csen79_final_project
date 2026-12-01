@@ -24,13 +24,14 @@
 #include "team/Vector.hpp"
 #include "team/std_map_tree.h"
 #include "team/stl_list.h"
+#include "team/team_list.h"
 
 namespace team {
 
 // --impl=main: the team's hand-built structures.
 struct MainImpl {
     template <class K, class V, class C> using Tree = AVLTree<K, V, C>;
-    template <class T> using List = StlList<T>;  // replace with the hand-built linked list when it is merged
+    template <class T> using List = TeamList<T>;
     template <class T> using Seq = Vector<T>;
 };
 

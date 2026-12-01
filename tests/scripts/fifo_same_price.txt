@@ -1,0 +1,7 @@
+# Two sellers at the same price: the one that rested first fills first.
+SELL ann 1 100 10.00
+SELL ben 2 100 10.00
+SELL cat 3 100 10.50
+# A buy for 150 takes all of ann's 100, then 50 of ben's, at the resting price.
+BUY dev 4 150 10.25
+BOOK

@@ -1,6 +1,6 @@
 [doctest] doctest version is "2.4.11"
 [doctest] run with "--help" for options
 ===============================================================================
-[doctest] test cases: 17 | 17 passed | 0 failed | 0 skipped
-[doctest] assertions: 52 | 52 passed | 0 failed |
+[doctest] test cases:    42 |    42 passed | 0 failed | 0 skipped
+[doctest] assertions: 43730 | 43730 passed | 0 failed |
 [doctest] Status: SUCCESS!

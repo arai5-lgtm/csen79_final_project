@@ -7,13 +7,13 @@ BOOK, HISTORY, STATS) from standard input and prints results in the format of
 | Structure | Used for | Main (hand-built) | Alt (STL) |
 | --- | --- | --- | --- |
 | AVL tree | price levels, best price first | `include/team/AVLTree.hpp` | `include/team/std_map_tree.h` |
-| Linked list | FIFO queue of orders at one price | not in the repo yet, uses `stl_list.h` for now | `include/team/stl_list.h` |
+| Linked list | FIFO queue of orders at one price | `include/team/linked_listNew.hpp` (through the `include/team/team_list.h` adapter) | `include/team/stl_list.h` |
 | Vector | trade log and each user's history | `include/team/Vector.hpp` | `include/team/StlVector.hpp` |
 
 The order book itself is `include/team/order_book.h`, the command parser is
 `include/team/commands.h`, and `src/main.cpp` reads the flags.
 
-## Build
+## Build and test
 
 Needs a C++17 compiler and CMake 3.16 or later.
 
@@ -22,6 +22,26 @@ cmake -S . -B build
 cmake --build build -j
 ./build/tests
 ```
+
+Or run everything at once (build, unit tests, the class sample, and the command scripts on
+both implementations):
+
+```sh
+sh scripts/build_and_test.sh
+```
+
+| Folder | What is in it |
+| --- | --- |
+| `include/team/` | our data structures, their STL versions, the order book and the command parser |
+| `src/main.cpp` | reads the flags and starts the app |
+| `tests/` | unit tests: `test_avl_tree.cpp`, `test_linked_list.cpp`, `test_vector.cpp`, `test_app.cpp` (plus the kit's `test_kit.cpp`) |
+| `tests/scripts/` | small command files, each with its `.expected` output |
+| `scripts/` | `build_and_test.sh`, `run_script_tests.sh`, `run_asan.sh`, `run_benchmarks.sh` |
+| `bench/` | the benchmark program and plotting script |
+| `results/` | benchmark CSVs and the M2/M3 plots |
+| `logs/` | sanitizer logs |
+| `docs/` | output format, roles and schedule, DDRs, performance analysis |
+| `demo/demo.txt` | the command file we replay in class |
 
 ## Run
 
@@ -71,6 +91,8 @@ clock starts, quiet mode, median of 5 runs) and writes:
 - `results/plots/m2_scaling.png` and `results/plots/m3_main_vs_alt.png`
 
 ## Sanitizer
+
+`sh scripts/run_asan.sh` does the steps below and checks the logs. By hand:
 
 On the ECC machines g++ cannot link AddressSanitizer (`libasan.so.6.0.0` is missing), so use clang++:
 
